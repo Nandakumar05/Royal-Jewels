@@ -1,0 +1,53 @@
+# Frontend dependencies
+node_modules/
+dist/
+dist-ssr/
+
+# Backend build files
+target/
+*.jar
+*.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secrets.properties
+
+# Temporary uploads
+backend/uploads/
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Backup and ZIP files
+*.zip
+*.bak
+
+# Database backups
+*.sql.gz
+*.dump
+
+# Test coverage
+coverage/
+
+# Additional source backups
+src-backup*/
+*-backup/
+*.sql
+*.pem
+*.key
+*.p12
