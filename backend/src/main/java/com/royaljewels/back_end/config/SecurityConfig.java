@@ -36,17 +36,13 @@ public class SecurityConfig {
             UserRepository userRepository) {
 
         return email -> userRepository
-            .findByEmail(email.trim().toLowerCase(Locale.ROOT))
-            .map(user ->
-                org.springframework.security.core.userdetails.User
-                    .withUsername(user.getEmail())
-                    .password(user.getPassword())
-                    .roles(user.getRole())
-                    .build()
-            )
-            .orElseThrow(() ->
-                new UsernameNotFoundException("User not found")
-            );
+                .findByEmail(email.trim().toLowerCase(Locale.ROOT))
+                .map(user -> org.springframework.security.core.userdetails.User
+                        .withUsername(user.getEmail())
+                        .password(user.getPassword())
+                        .roles(user.getRole())
+                        .build())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 
     @Bean
@@ -54,31 +50,30 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
-            .cors(Customizer.withDefaults())
-            .csrf(csrf -> csrf.disable())
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
+                .cors(Customizer.withDefaults())
+                .csrf(csrf -> csrf.disable())
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
 
-                .requestMatchers(HttpMethod.OPTIONS, "/**")
-                .permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**")
+                        .permitAll()
 
-                .requestMatchers(HttpMethod.POST, "/api/auth/register")
-                .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register")
+                        .permitAll()
 
-                .requestMatchers(HttpMethod.GET, "/api/products/**")
-                .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products/**")
+                        .permitAll()
 
-                .requestMatchers("/api/products/**")
-                .hasRole("ADMIN")
+                        .requestMatchers("/api/products/**")
+                        .hasRole("ADMIN")
 
-                .requestMatchers("/api/admin/**")
-                .hasRole("ADMIN")
+                        .requestMatchers("/api/admin/**")
+                        .hasRole("ADMIN")
 
-                .anyRequest()
-                .authenticated()
-            )
-            .httpBasic(Customizer.withDefaults());
+                        .anyRequest()
+                        .authenticated())
+                .httpBasic(Customizer.withDefaults());
 
         return http.build();
     }
@@ -89,19 +84,19 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(
-            List.of("http://localhost:5173")
-        );
+                List.of(
+                        "http://localhost:5173",
+                        System.getenv().getOrDefault(
+                                "FRONTEND_URL",
+                                "http://localhost:5173")));
 
         config.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
-        );
+                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
         config.setAllowedHeaders(
-            List.of("Authorization", "Content-Type")
-        );
+                List.of("Authorization", "Content-Type"));
 
-        UrlBasedCorsConfigurationSource source =
-            new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/**", config);
 

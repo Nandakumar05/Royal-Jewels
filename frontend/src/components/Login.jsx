@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../api";
 import { useState } from "react";
 import "./Auth.css";
 
@@ -27,7 +27,7 @@ function Login({ onLogin, onSwitch, onClose }) {
 
       // Send login request to Spring Boot
       const response = await fetch(
-        "http://localhost:8080/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {

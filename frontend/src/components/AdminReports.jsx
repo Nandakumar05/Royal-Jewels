@@ -1,8 +1,10 @@
+
+import { API_BASE_URL } from "../api";
 import { useEffect, useState } from 'react';
 import { ResponsiveContainer, BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import './AdminReports.css';
 
-const API = 'http://localhost:8080/api/admin/reports/summary';
+const API = `${API_BASE_URL}/api/admin/reports`;
 const COLORS = ['#b58b3c','#5686b5','#38956c','#d36b6b','#8c78b7','#78a8b8','#b38b73'];
 const money = value => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(Number(value || 0));
 const label = value => String(value || '').replaceAll('_',' ');

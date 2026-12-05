@@ -1,4 +1,3 @@
-
 package com.royaljewels.back_end.controller;
 
 import com.royaljewels.back_end.dto.OrderRequest;
@@ -21,7 +20,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:5173")
 public class OrderController {
 
     private final OrderService orderService;

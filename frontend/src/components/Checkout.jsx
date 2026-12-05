@@ -1,8 +1,9 @@
 
+import { API_BASE_URL } from "../api";
 import { useState } from "react";
 import "./Checkout.css";
 
-const API = "http://localhost:8080/api/orders";
+const API = `${API_BASE_URL}/api/orders`;
 
 const formatPrice = (amount) =>
   Number(amount).toLocaleString("en-IN", {
@@ -39,7 +40,7 @@ function Checkout({
     if (!payment || loading) return;
     setLoading(true); setError("");
     try {
-      const response = await fetch(`http://localhost:8080/api/payments/${payment.paymentId}/capture`, {
+      const response = await fetch(`${API_BASE_URL}/api/payments/${payment.paymentId}/capture`, {
         method: "POST", headers: { Authorization: authorization }
       });
       const data = await response.json().catch(() => null);
@@ -198,7 +199,7 @@ function Checkout({
     let result;
 
     try {
-      const response = await fetch(form.paymentMethod === "PAYPAL" ? "http://localhost:8080/api/payments/create" : API, {
+      const response = await fetch(form.paymentMethod === "PAYPAL" ? `${API_BASE_URL}/api/payments/create` : API, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

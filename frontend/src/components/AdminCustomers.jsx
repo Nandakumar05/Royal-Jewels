@@ -1,8 +1,9 @@
 
+import { API_BASE_URL } from "../api";
 import { useEffect, useState } from "react";
 import "./AdminCustomers.css";
 
-const API = "http://localhost:8080/api/admin/customers";
+const API = `${API_BASE_URL}/api/admin/customers`;
 
 // ==========================================
 // HELPER FUNCTIONS

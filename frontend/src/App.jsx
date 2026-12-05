@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "./api";
 import Checkout from "./components/Checkout";
 import { useState, useEffect } from 'react'
 import Login from './components/Login'
@@ -17,7 +17,7 @@ function App() {
     if (!authorization || user?.role !== "CUSTOMER" || recovering) return;
     setRecovering(true); setRecoveryMessage("");
     try {
-      const res=await fetch(`http://localhost:8080/api/payments/recover?token=${encodeURIComponent(returnToken)}`,{method:"POST",headers:{Authorization:authorization}});
+      const res=await fetch(`${API_BASE_URL}/api/payments/recover?token=${encodeURIComponent(returnToken)}`,{method:"POST",headers:{Authorization:authorization}});
       const data=await res.json();
       if(!res.ok || data.paymentStatus!=="PAID" || !data.orderId) throw new Error(`Confirmation failed (${res.status}). Retry this payment or contact support.`);
       window.history.replaceState(null,"",window.location.pathname);
@@ -53,7 +53,7 @@ function App() {
   useEffect(() => {
     setLoading(true)
     setProductError('')
-    fetch('http://localhost:8080/api/products')
+    fetch(`${API_BASE_URL}/api/products`)
       .then(response => {
         if (!response.ok) {
           throw new Error('Failed to load products')

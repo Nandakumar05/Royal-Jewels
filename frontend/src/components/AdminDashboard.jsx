@@ -1,10 +1,12 @@
+
+import { API_BASE_URL } from "../api";
 import AdminReports from "./AdminReports";
 import AdminCustomers from "./AdminCustomers";
 import AdminOrders from "./AdminOrders";
 import { useState, useEffect, useCallback } from "react";
 import "./AdminDashboard.css";
 
-const API = "http://localhost:8080/api/products";
+const API = `${API_BASE_URL}/api/products`;
 
 const emptyProduct = {
   name: "",

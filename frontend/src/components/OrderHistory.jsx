@@ -1,8 +1,9 @@
 
+import { API_BASE_URL } from "../api";
 import { useState, useEffect, useCallback } from "react";
 import "./OrderHistory.css";
 
-const API = "http://localhost:8080/api/orders";
+const API = `${API_BASE_URL}/api/orders`;
 
 const ORDER_STAGES = [
   "PLACED",

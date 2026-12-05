@@ -1,4 +1,3 @@
-
 package com.royaljewels.back_end.controller;
 
 import com.royaljewels.back_end.dto.CustomerResponse;
@@ -15,7 +14,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/customers")
-@CrossOrigin(origins = "http://localhost:5173")
 public class CustomerController {
 
     private final CustomerService customerService;
@@ -142,4 +140,3 @@ public class CustomerController {
         return authentication.getName();
     }
 }
-

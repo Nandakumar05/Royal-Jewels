@@ -1,4 +1,3 @@
-
 package com.royaljewels.back_end.controller;
 
 import com.royaljewels.back_end.entity.Product;
@@ -9,7 +8,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
-@CrossOrigin(origins = "http://localhost:5173")
 public class ProductController {
 
     private final ProductService service;
@@ -65,4 +63,3 @@ public class ProductController {
         return "Product deleted successfully";
     }
 }
-
